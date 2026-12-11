@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.expo/
+__pycache__/
+*.pyc
+venv/
+.venv/
+instance/
+.env
+*.env
+*.log
+Thumbs.db
+.vscode/

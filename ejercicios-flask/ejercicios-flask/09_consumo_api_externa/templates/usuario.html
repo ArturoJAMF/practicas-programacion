@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <a href="{{ url_for('usuarios') }}">← Volver</a>
+  {% if usuario is none %}
+    <div class="flash error">No se pudo obtener la información.</div>
+  {% else %}
+    <h1>{{ usuario.name }}</h1>
+    <p>{{ usuario.email }} · {{ usuario.company.name }}</p>
+    <h3>Publicaciones ({{ posts|length }})</h3>
+    {% for p in posts %}
+      <div class="tarjeta"><strong>{{ p.title }}</strong><br>{{ p.body }}</div>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

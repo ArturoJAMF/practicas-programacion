@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <h1>Buscador</h1>
+  <form method="get" action="{{ url_for('buscar') }}">
+    <input name="q" value="{{ q }}" placeholder="Buscar producto...">
+    <button>Buscar</button>
+  </form>
+  {% if q %}
+    <h3>Resultados para "{{ q }}"</h3>
+    <ul>{% for r in resultados %}<li>{{ r }}</li>{% else %}<li>Sin resultados</li>{% endfor %}</ul>
+  {% endif %}
+{% endblock %}

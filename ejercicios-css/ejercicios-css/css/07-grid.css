@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 1rem; }
+
+/* Estilo común de las celdas */
+.grid3 > div, .galeria > div {
+    background: #8e3b2f; color: #fff; padding: 25px; text-align: center; border-radius: 6px;
+}
+
+/* ---- Cuadrícula de 3 columnas ---- */
+.grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  /* 3 columnas iguales (fr = fracción) */
+    gap: 10px;
+}
+.ancho { grid-column: span 2; background: #27ae60 !important; }  /* ocupa 2 columnas */
+.alto  { grid-row: span 2;    background: #2980b9 !important; }  /* ocupa 2 filas */
+
+/* ---- Galería adaptable sin media queries ---- */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+/* ---- Layout de página con áreas ---- */
+.pagina {
+    display: grid;
+    grid-template-columns: 200px 1fr 150px;
+    grid-template-rows: 60px 200px 60px;
+    grid-template-areas:
+        "header header header"
+        "menu   main   aside"
+        "footer footer footer";
+    gap: 8px;
+}
+.pagina > * { padding: 10px; color: #fff; }
+.pagina header { grid-area: header; background: #34495e; }
+.pagina nav    { grid-area: menu;   background: #16a085; }
+.pagina main   { grid-area: main;   background: #8e3b2f; }
+.pagina aside  { grid-area: aside;  background: #d35400; }
+.pagina footer { grid-area: footer; background: #34495e; }
+
+/*
+NOTA:
+- Flexbox es unidimensional (fila o columna); Grid es bidimensional (filas y columnas).
+- repeat(auto-fit, minmax()) crea diseños adaptables sin media queries.
+*/

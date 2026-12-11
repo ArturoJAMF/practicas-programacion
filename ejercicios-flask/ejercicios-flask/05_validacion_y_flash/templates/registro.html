@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <h1>Registro</h1>
+  <form method="post" novalidate>
+    {% for campo, etiqueta, tipo in [("nombre","Nombre","text"),("correo","Correo","email"),("edad","Edad","text"),("clave","Contraseña","password")] %}
+      <div>
+        <input type="{{ tipo }}" name="{{ campo }}" placeholder="{{ etiqueta }}"
+               value="{{ datos[campo] if tipo != 'password' else '' }}">
+        {% if errores[campo] %}<br><small style="color:#d9534f">{{ errores[campo] }}</small>{% endif %}
+      </div>
+    {% endfor %}
+    <button>Registrarme</button>
+  </form>
+{% endblock %}

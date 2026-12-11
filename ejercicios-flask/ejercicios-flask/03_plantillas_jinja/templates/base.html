@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Ejercicio Flask{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: #f5f5f7; color: #222; }
+    nav a { margin-right: 1rem; }
+    .tarjeta { background: #fff; padding: 1rem 1.25rem; border-radius: 10px; margin: .75rem 0; box-shadow: 0 1px 3px #0002; }
+    input, select { padding: .5rem; margin: .25rem 0; border: 1px solid #ccc; border-radius: 6px; }
+    button, .boton { background: #0a84ff; color: #fff; border: 0; padding: .5rem 1rem; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; }
+    button.rojo { background: #d9534f; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+    th, td { padding: .6rem; text-align: left; border-bottom: 1px solid #eee; }
+    .flash { padding: .6rem 1rem; border-radius: 6px; margin: .5rem 0; }
+    .flash.ok { background: #d4edda; } .flash.error { background: #f8d7da; }
+    .hecha { text-decoration: line-through; color: #888; }
+    form.en-linea { display: inline; }
+  </style>
+</head>
+<body>
+  {% block nav %}{% endblock %}
+  {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% for categoria, mensaje in mensajes %}
+      <div class="flash {{ categoria }}">{{ mensaje }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block contenido %}{% endblock %}
+</body>
+</html>

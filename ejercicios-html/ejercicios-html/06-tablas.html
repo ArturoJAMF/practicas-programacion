@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6 - Tablas</title>
+    <style>
+        table { border-collapse: collapse; margin-bottom: 2rem; }
+        th, td { border: 1px solid #555; padding: 6px 12px; text-align: center; }
+        thead { background: #8e3b2f; color: white; }
+        tfoot { background: #eee; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <!--
+    ENUNCIADO 1:
+    Tabla de ventas con encabezado, cuerpo y pie con el total.
+    -->
+    <table>
+        <caption>Ventas de la semana</caption>
+        <thead>
+            <tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Playera</td><td>3</td><td>$150</td><td>$450</td></tr>
+            <tr><td>Taza</td><td>5</td><td>$80</td><td>$400</td></tr>
+            <tr><td>Gorra</td><td>2</td><td>$120</td><td>$240</td></tr>
+        </tbody>
+        <tfoot>
+            <tr><td colspan="3">Total</td><td>$1,090</td></tr>
+        </tfoot>
+    </table>
+
+    <!--
+    ENUNCIADO 2:
+    Horario con celdas combinadas (colspan y rowspan).
+    -->
+    <table>
+        <caption>Horario de clases</caption>
+        <thead>
+            <tr><th>Hora</th><th>Lunes</th><th>Martes</th><th>Miércoles</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>8:00</td><td rowspan="2">Programación (2 horas)</td><td>Matemáticas</td><td>Inglés</td></tr>
+            <tr><td>9:00</td><td>Redes</td><td>Bases de datos</td></tr>
+            <tr><td>10:00</td><td colspan="3">Receso / Tutoría</td></tr>
+        </tbody>
+    </table>
+
+    <!--
+    NOTA:
+    - colspan combina columnas; rowspan combina filas.
+    - Las tablas son para datos, no para maquetar la página.
+    -->
+</body>
+</html>

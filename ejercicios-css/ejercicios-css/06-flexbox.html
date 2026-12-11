@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6 - Flexbox</title>
+    <link rel="stylesheet" href="css/06-flexbox.css">
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Construye una barra de navegación, filas con distintas alineaciones,
+    tarjetas que se ajustan y centrado perfecto con Flexbox.
+    -->
+    <nav class="menu">
+        <span class="logo">QroArte</span>
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Productos</a></li>
+            <li><a href="#">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <h3>justify-content: space-between</h3>
+    <div class="fila between"><div>1</div><div>2</div><div>3</div></div>
+
+    <h3>justify-content: center + gap</h3>
+    <div class="fila centro"><div>1</div><div>2</div><div>3</div></div>
+
+    <h3>align-items: center (alturas distintas)</h3>
+    <div class="fila alinear"><div class="alta">Alta</div><div>Media</div><div class="baja">Baja</div></div>
+
+    <h3>flex-wrap + flex: 1 (tarjetas)</h3>
+    <div class="tarjetas">
+        <div class="tarjeta">Tarjeta 1</div>
+        <div class="tarjeta">Tarjeta 2</div>
+        <div class="tarjeta">Tarjeta 3</div>
+        <div class="tarjeta">Tarjeta 4</div>
+    </div>
+
+    <h3>Centrado perfecto</h3>
+    <div class="perfecto"><div class="item">Centrado</div></div>
+
+    <h3>flex-direction: column</h3>
+    <div class="columna"><div>A</div><div>B</div><div>C</div></div>
+</body>
+</html>

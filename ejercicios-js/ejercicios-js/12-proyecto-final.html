@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QroArte - Tienda con carrito (Proyecto final JS)</title>
+    <style>
+        :root { --primario: #8e3b2f; --acento: #f0ad4e; --fondo: #faf6f1; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: var(--fondo); color: #222; }
+        header { background: var(--primario); color: #fff; padding: .8rem 1.2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+        header h1 { margin: 0; font-size: 1.5rem; } header h1 span { color: var(--acento); }
+        #btnCarrito { background: var(--acento); color: #222; border: 0; padding: .6rem 1rem; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+        .controles { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1rem; }
+        .controles input, .controles select { padding: .6rem; border: 2px solid #ccc; border-radius: 8px; font-size: 1rem; }
+        .controles input { flex: 1; min-width: 180px; }
+        #catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
+        .producto { background: #fff; border-radius: 12px; padding: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,.12); text-align: center; }
+        .producto .emoji { font-size: 3.5rem; }
+        .producto h3 { margin: .3rem 0; }
+        .precio { font-size: 1.3rem; font-weight: bold; color: var(--primario); }
+        .agotado { opacity: .5; }
+        .btn { background: var(--primario); color: #fff; border: 0; padding: .5rem 1rem; border-radius: 8px; cursor: pointer; font-size: 1rem; }
+        .btn:disabled { background: #999; cursor: not-allowed; }
+        .btn:hover:not(:disabled) { filter: brightness(1.15); }
+        #sinResultados { text-align: center; color: #777; padding: 2rem; }
+
+        /* Panel lateral del carrito */
+        #panel { position: fixed; top: 0; right: -420px; width: 400px; max-width: 100%; height: 100%; background: #fff; box-shadow: -4px 0 12px rgba(0,0,0,.3); transition: right .3s; display: flex; flex-direction: column; z-index: 20; }
+        #panel.abierto { right: 0; }
+        #panel header { position: static; }
+        #listaCarrito { flex: 1; overflow-y: auto; padding: 1rem; margin: 0; list-style: none; }
+        #listaCarrito li { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid #eee; padding: .6rem 0; }
+        .cantidad { display: flex; align-items: center; gap: 6px; }
+        .cantidad button { width: 28px; height: 28px; border: 1px solid #999; background: #fff; border-radius: 50%; cursor: pointer; }
+        .quitar { background: none; border: 0; color: #c0392b; cursor: pointer; font-size: 1.1rem; }
+        #resumen { padding: 1rem; border-top: 2px solid #eee; }
+        #resumen p { display: flex; justify-content: space-between; margin: .3rem 0; }
+        #resumen .total { font-size: 1.3rem; font-weight: bold; color: var(--primario); }
+        #fondo { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; z-index: 15; }
+        #fondo.visible { display: block; }
+        #mensaje { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #27ae60; color: #fff; padding: .8rem 1.4rem; border-radius: 8px; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 30; }
+        #mensaje.visible { opacity: 1; }
+    </style>
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Crea una tienda con catálogo, búsqueda, filtro por categoría y ordenamiento,
+    carrito con cantidades, cupón de descuento, total con IVA y persistencia
+    con localStorage. Integra: arreglos, objetos, DOM, eventos y almacenamiento.
+    -->
+    <header>
+        <h1>Qro<span>Arte</span></h1>
+        <button id="btnCarrito">🛒 Carrito (<span id="cantidadTotal">0</span>)</button>
+    </header>
+
+    <main>
+        <div class="controles">
+            <input type="search" id="buscador" placeholder="Buscar producto...">
+            <select id="filtroCategoria"><option value="todas">Todas las categorías</option></select>
+            <select id="orden">
+                <option value="nombre">Ordenar: Nombre</option>
+                <option value="menor">Precio: menor a mayor</option>
+                <option value="mayor">Precio: mayor a menor</option>
+            </select>
+        </div>
+        <section id="catalogo"></section>
+        <p id="sinResultados" hidden>No se encontraron productos.</p>
+    </main>
+
+    <div id="fondo"></div>
+    <aside id="panel" aria-label="Carrito de compras">
+        <header>
+            <h2 style="margin:0">Tu carrito</h2>
+            <button id="cerrarPanel" class="btn" aria-label="Cerrar carrito">✖</button>
+        </header>
+        <ul id="listaCarrito"></ul>
+        <div id="resumen">
+            <div style="display:flex;gap:6px;margin-bottom:.6rem">
+                <input type="text" id="cupon" placeholder="Cupón (prueba: QRO10)" style="flex:1;padding:.5rem;border:2px solid #ccc;border-radius:8px">
+                <button id="aplicarCupon" class="btn">Aplicar</button>
+            </div>
+            <p><span>Subtotal</span><span id="subtotal">$0.00</span></p>
+            <p><span>Descuento</span><span id="descuento">-$0.00</span></p>
+            <p><span>IVA (16%)</span><span id="iva">$0.00</span></p>
+            <p class="total"><span>Total</span><span id="total">$0.00</span></p>
+            <button id="pagar" class="btn" style="width:100%;margin-top:.6rem">Finalizar compra</button>
+            <button id="vaciar" class="btn" style="width:100%;margin-top:.4rem;background:#777">Vaciar carrito</button>
+        </div>
+    </aside>
+    <div id="mensaje" role="status"></div>
+
+    <script src="js/12-proyecto-final.js"></script>
+</body>
+</html>

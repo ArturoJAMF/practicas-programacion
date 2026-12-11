@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <h1>Calculadora de IMC</h1>
+  <form method="post">
+    <input name="peso" placeholder="Peso (kg)" required><br>
+    <input name="estatura" placeholder="Estatura (m) ej. 1.70" required><br>
+    <button>Calcular</button>
+  </form>
+  {% if resultado %}
+    <div class="tarjeta">
+      {% if resultado.error %}
+        <span style="color:#d9534f">{{ resultado.error }}</span>
+      {% else %}
+        IMC: <strong>{{ resultado.valor }}</strong> — {{ resultado.categoria }}
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}

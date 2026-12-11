@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4 - Modelo de caja</title>
+    <link rel="stylesheet" href="css/04-modelo-de-caja.css">
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Demuestra content, padding, border y margin; compara
+    content-box con border-box; usa border-radius, sombras y overflow.
+    -->
+    <h1>Modelo de caja</h1>
+
+    <div class="caja content-box">content-box: 200px + padding + borde = más de 200px</div>
+    <div class="caja border-box">border-box: mide exactamente 200px en total</div>
+
+    <div class="margenes">
+        <div class="bloque">Bloque A</div>
+        <div class="bloque">Bloque B (los márgenes verticales se colapsan)</div>
+    </div>
+
+    <div class="centrado">Caja centrada con margin: auto</div>
+
+    <div class="redondeado">Bordes redondeados</div>
+    <div class="circulo">Círculo</div>
+    <div class="sombra">Caja con sombra</div>
+
+    <div class="scroll">
+        <p>Texto largo que se desborda... Texto largo que se desborda... Texto largo que se desborda...
+           Texto largo que se desborda... Texto largo que se desborda... Texto largo que se desborda...</p>
+    </div>
+</body>
+</html>

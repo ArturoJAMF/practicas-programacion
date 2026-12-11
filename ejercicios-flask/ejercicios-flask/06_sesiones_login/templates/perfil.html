@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <h1>Perfil de {{ usuario }}</h1>
+  <p>Esta página solo se ve con sesión iniciada.</p>
+  <a class="boton" href="{{ url_for('logout') }}">Cerrar sesión</a>
+{% endblock %}

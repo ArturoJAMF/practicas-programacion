@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <h1>Editar tarea</h1>
+  <form method="post">
+    <input name="titulo" value="{{ tarea.titulo }}" required>
+    <button>Guardar</button>
+    <a href="{{ url_for('inicio') }}">Cancelar</a>
+  </form>
+{% endblock %}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 7 - Formularios básicos</title>
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Crea un formulario de registro con los controles más comunes.
+    -->
+    <h1>Registro de cliente</h1>
+
+    <form action="#" method="post">
+        <p>
+            <label for="nombre">Nombre completo:</label><br>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez">
+        </p>
+        <p>
+            <label for="correo">Correo:</label><br>
+            <input type="email" id="correo" name="correo">
+        </p>
+        <p>
+            <label for="clave">Contraseña:</label><br>
+            <input type="password" id="clave" name="clave">
+        </p>
+        <p>
+            <label for="edad">Edad:</label><br>
+            <input type="number" id="edad" name="edad" min="1" max="120">
+        </p>
+
+        <p>Género:<br>
+            <!-- Los radios comparten el mismo name para que solo uno se elija -->
+            <input type="radio" id="m" name="genero" value="m"> <label for="m">Masculino</label>
+            <input type="radio" id="f" name="genero" value="f"> <label for="f">Femenino</label>
+            <input type="radio" id="o" name="genero" value="o"> <label for="o">Otro</label>
+        </p>
+
+        <p>Intereses:<br>
+            <input type="checkbox" id="i1" name="intereses" value="arte"> <label for="i1">Arte</label>
+            <input type="checkbox" id="i2" name="intereses" value="tecnologia"> <label for="i2">Tecnología</label>
+            <input type="checkbox" id="i3" name="intereses" value="viajes"> <label for="i3">Viajes</label>
+        </p>
+
+        <p>
+            <label for="estado">Estado:</label>
+            <select id="estado" name="estado">
+                <option value="">-- Selecciona --</option>
+                <option value="qro">Querétaro</option>
+                <option value="gto">Guanajuato</option>
+                <option value="cdmx">Ciudad de México</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="comentarios">Comentarios:</label><br>
+            <textarea id="comentarios" name="comentarios" rows="4" cols="40"></textarea>
+        </p>
+
+        <button type="submit">Enviar</button>
+        <button type="reset">Limpiar</button>
+    </form>
+
+    <!--
+    NOTA:
+    - for en <label> debe coincidir con el id del input.
+    - name es lo que se envía al servidor.
+    -->
+</body>
+</html>

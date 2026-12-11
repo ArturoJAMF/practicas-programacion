@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <h1>{{ titulo }}</h1>
+  <form method="post">
+    <input name="nombre" placeholder="Nombre" value="{{ datos.nombre }}"><br>
+    <input name="precio" placeholder="Precio" value="{{ datos.precio }}"><br>
+    <input name="stock" placeholder="Stock" value="{{ datos.stock }}"><br>
+    <button>Guardar</button>
+    <a href="{{ url_for('inicio') }}">Cancelar</a>
+  </form>
+{% endblock %}

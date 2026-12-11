@@ -1,0 +1,43 @@
+body { font-family: Arial, sans-serif; margin: 1.5rem; line-height: 1.6; }
+
+/* ---- PSEUDOCLASES DE ESTADO (un solo :) ---- */
+.enlace { color: #8e3b2f; }
+.enlace:hover  { color: #e67e22; text-decoration: underline; }
+.enlace:active { color: red; }
+.enlace:visited { color: purple; }
+
+.btn { background: #8e3b2f; color: #fff; border: 0; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+.btn:hover  { background: #a94a3c; }
+.btn:active { transform: scale(.96); }
+
+input { padding: 8px; border: 2px solid #ccc; border-radius: 4px; margin: 4px 0; }
+input:focus    { outline: none; border-color: #3498db; box-shadow: 0 0 6px #3498db; }
+input:disabled { background: #eee; cursor: not-allowed; }
+input:valid    { border-color: #27ae60; }
+input:invalid  { border-color: #e74c3c; }
+
+/* :checked cambia la etiqueta que va después con el selector ~ */
+input:checked + label { color: green; font-weight: bold; }
+
+/* ---- PSEUDOCLASES DE POSICIÓN ---- */
+.lista li:first-child { color: #c0392b; }
+.lista li:last-child  { color: #2980b9; }
+.lista li:nth-child(odd)  { background: #f2f2f2; }     /* impares */
+.lista li:nth-child(even) { background: #e0e0e0; }     /* pares */
+.lista li:nth-child(3)    { font-weight: bold; }
+.lista li:not(:last-child) { border-bottom: 1px solid #bbb; }
+
+/* ---- PSEUDOELEMENTOS (doble ::) ---- */
+.cita::before { content: "“"; font-size: 2rem; color: #8e3b2f; }
+.cita::after  { content: "”"; font-size: 2rem; color: #8e3b2f; }
+.requerido::after { content: " *"; color: red; }
+
+.primera::first-line   { font-weight: bold; color: #8e3b2f; }
+.primera::first-letter { font-size: 2.5rem; float: left; line-height: 1; margin-right: 6px; }
+::selection { background: #ffd54f; color: #000; }
+
+/*
+NOTA:
+- Pseudoclase (:) = estado o posición. Pseudoelemento (::) = parte del elemento o contenido generado.
+- ::before y ::after requieren la propiedad content para mostrarse.
+*/

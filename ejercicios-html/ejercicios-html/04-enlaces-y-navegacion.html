@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4 - Enlaces y navegación</title>
+</head>
+<body id="inicio">
+    <!--
+    ENUNCIADO:
+    Construye un menú de navegación con enlaces internos, externos,
+    anclas, correo, teléfono y descarga.
+    -->
+
+    <nav>
+        <ul>
+            <li><a href="#seccion1">Ir a sección 1</a></li>
+            <li><a href="#seccion2">Ir a sección 2</a></li>
+            <li><a href="02-texto-y-encabezados.html">Ejercicio 2 (enlace relativo)</a></li>
+            <li><a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia (pestaña nueva)</a></li>
+            <li><a href="mailto:correo@ejemplo.com?subject=Hola">Enviar correo</a></li>
+            <li><a href="tel:+524421234567">Llamar</a></li>
+            <li><a href="estilos.css" download>Descargar estilos.css</a></li>
+        </ul>
+    </nav>
+
+    <section id="seccion1">
+        <h2>Sección 1</h2>
+        <p>Contenido de la primera sección. Imagina que aquí hay mucho texto...</p>
+        <div style="height: 600px;"></div> <!-- Espacio para que se note el desplazamiento -->
+    </section>
+
+    <section id="seccion2">
+        <h2>Sección 2</h2>
+        <p>Contenido de la segunda sección.</p>
+        <a href="#inicio">↑ Volver arriba</a>
+    </section>
+
+    <!--
+    NOTA:
+    - Un ancla (#id) lleva al elemento con ese id dentro de la misma página.
+    - target="_blank" debe llevar rel="noopener noreferrer" por seguridad.
+    -->
+</body>
+</html>

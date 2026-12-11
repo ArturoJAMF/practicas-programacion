@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 11 - Variables y componentes</title>
+    <link rel="stylesheet" href="css/11-variables-y-componentes.css">
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Usa variables CSS para crear componentes reutilizables:
+    botones, tarjetas, insignias, alertas y un formulario estilizado.
+    Prueba el modo oscuro con el botón.
+    -->
+    <button class="btn" id="tema">🌙 Cambiar tema</button>
+
+    <h2>Botones</h2>
+    <button class="btn">Primario</button>
+    <button class="btn btn-secundario">Secundario</button>
+    <button class="btn btn-contorno">Contorno</button>
+    <button class="btn btn-grande">Grande</button>
+
+    <h2>Insignias y alertas</h2>
+    <span class="insignia">Nuevo</span>
+    <span class="insignia insignia-ok">Disponible</span>
+    <div class="alerta alerta-ok">✔ Operación exitosa</div>
+    <div class="alerta alerta-error">✖ Ocurrió un error</div>
+
+    <h2>Tarjeta de producto</h2>
+    <div class="tarjeta">
+        <img src="img/paisaje.svg" alt="Producto">
+        <div class="tarjeta-cuerpo">
+            <h3>Playera QroArte</h3>
+            <p>Diseño exclusivo de Querétaro.</p>
+            <p class="precio">$150</p>
+            <button class="btn">Comprar</button>
+        </div>
+    </div>
+
+    <h2>Formulario</h2>
+    <form class="formulario">
+        <label>Nombre <input type="text" placeholder="Tu nombre"></label>
+        <label>Correo <input type="email" placeholder="tucorreo@ejemplo.com"></label>
+        <button class="btn" type="button">Enviar</button>
+    </form>
+
+    <script>
+        // Alterna el atributo data-tema entre "claro" y "oscuro"
+        document.getElementById("tema").addEventListener("click", () => {
+            const html = document.documentElement;
+            html.dataset.tema = html.dataset.tema === "oscuro" ? "claro" : "oscuro";
+        });
+    </script>
+</body>
+</html>

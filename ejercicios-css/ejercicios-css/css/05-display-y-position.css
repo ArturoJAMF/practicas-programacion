@@ -1,0 +1,45 @@
+body { font-family: Arial, sans-serif; margin: 0; padding: 60px 1rem 1rem; }
+
+/* FIXED: se posiciona respecto a la ventana */
+.barra-fija {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: #8e3b2f; color: #fff; padding: 12px;
+    z-index: 100;
+}
+
+/* ---- DISPLAY ---- */
+.d { background: #cfe8ff; border: 1px solid #5a9; padding: 6px; margin: 2px; }
+.bloque { display: block; }                 /* ocupa todo el ancho */
+.enlinea { display: inline; }               /* no acepta width/height */
+.inline-bloque { display: inline-block; width: 140px; }  /* en línea pero con width/height */
+.oculto { display: none; }                  /* no se muestra ni ocupa espacio */
+/* visibility: hidden lo oculta pero conserva el espacio */
+
+/* ---- RELATIVE / ABSOLUTE ---- */
+.padre {
+    position: relative;          /* el hijo absolute se ubica respecto a este */
+    height: 160px; background: #eee; border: 2px dashed #888;
+}
+.hijo { padding: 8px; color: #fff; }
+.esquina { position: absolute; top: 10px; right: 10px; background: #c0392b; }
+.relativo { position: relative; top: 30px; left: 30px; background: #27ae60; display: inline-block; }
+
+/* ---- Z-INDEX ---- */
+.capas { position: relative; height: 120px; }
+.capa { position: absolute; width: 100px; height: 80px; color: #fff; padding: 6px; }
+.c1 { background: #e74c3c; left: 0;    top: 0;    z-index: 1; }
+.c2 { background: #3498db; left: 40px; top: 20px; z-index: 2; }
+.c3 { background: #2ecc71; left: 80px; top: 40px; z-index: 3; }
+
+/* ---- STICKY ---- */
+.titulo-sticky {
+    position: sticky; top: 45px;   /* se pega al llegar a 45px del borde superior */
+    background: #ffd54f; padding: 10px;
+}
+.relleno { height: 900px; background: linear-gradient(#fff, #ddd); padding: 10px; }
+
+/*
+NOTA:
+- absolute se coloca respecto al ancestro más cercano con position distinta de static.
+- fixed y sticky son muy usados para menús de navegación.
+*/

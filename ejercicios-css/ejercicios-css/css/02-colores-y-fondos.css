@@ -1,0 +1,35 @@
+body { font-family: Arial, sans-serif; margin: 1rem; }
+.muestra { padding: 1rem; margin-bottom: .5rem; color: white; font-weight: bold; }
+
+/* ---- FORMAS DE DEFINIR COLORES ---- */
+.nombre { background-color: tomato; }
+.hex    { background-color: #8e3b2f; }
+.rgb    { background-color: rgb(30, 120, 200); }
+.rgba   { background-color: rgba(0, 0, 0, 0.5); }   /* último valor = opacidad (0 a 1) */
+.hsl    { background-color: hsl(150, 60%, 40%); }   /* tono, saturación, luminosidad */
+
+/* ---- DEGRADADOS ---- */
+.degradado-lineal { background: linear-gradient(to right, #8e3b2f, #f0ad4e); }
+.degradado-radial { background: radial-gradient(circle, #ffd54f, #e65100); }
+
+/* ---- IMAGEN DE FONDO ---- */
+.con-imagen {
+    height: 200px;
+    background-image: url("../img/paisaje.svg"); /* ../ sube una carpeta desde css/ */
+    background-size: cover;       /* cubre todo el contenedor */
+    background-position: center;
+    background-repeat: no-repeat;
+    text-shadow: 1px 1px 3px black;
+}
+
+/* ---- UNIDADES ---- */
+.px         { font-size: 18px; }
+.rem        { font-size: 1.5rem; }   /* 1rem = tamaño de fuente raíz (normalmente 16px) */
+.porcentaje { width: 50%; background: #eee; }
+.vw         { width: 80vw; background: #ddd; }  /* vw = % del ancho de la ventana */
+
+/*
+NOTA:
+- Prefiere rem para fuentes y % o vw para anchos adaptables.
+- rgba/hsla permiten transparencia; opacity afecta a todo el elemento, incluido su texto.
+*/

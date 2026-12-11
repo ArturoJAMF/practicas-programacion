@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 11 - CSS básico integrado</title>
+
+    <!-- 3) CSS EXTERNO: se enlaza un archivo .css -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- 2) CSS INTERNO: dentro de <style> -->
+    <style>
+        /* Selector de etiqueta */
+        h2 { text-decoration: underline; }
+        /* Selector de clase */
+        .caja { border: 2px dashed #8e3b2f; padding: 1rem; }
+        /* Selector de id */
+        #unico { font-size: 1.4rem; }
+        /* Selector descendiente */
+        .caja p { margin: 0; }
+        /* Pseudoclase */
+        a:hover { color: red; }
+        /* Selector de grupo */
+        .rojo, .azul { font-weight: bold; }
+        .rojo { color: red; }
+        .azul { color: blue; }
+    </style>
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Aplica estilos de las tres formas (en línea, interno y externo)
+    y usa distintos selectores.
+    -->
+    <header>
+        <h1>Ejercicio de CSS</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>Tipos de estilos</h2>
+
+            <!-- 1) CSS EN LÍNEA: atributo style -->
+            <p style="color: purple; font-size: 1.2rem;">Estilo en línea (mayor prioridad).</p>
+
+            <div class="caja">
+                <p>Párrafo dentro de una caja con borde punteado.</p>
+            </div>
+
+            <p id="unico">Párrafo con selector de id.</p>
+            <p class="destacado">Clase "destacado" definida en estilos.css.</p>
+            <p><span class="rojo">Rojo</span> y <span class="azul">Azul</span> con selector de grupo.</p>
+            <p><a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener">Pasa el mouse sobre este enlace</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Pie de página con estilos externos.</p>
+    </footer>
+
+    <!--
+    NOTA:
+    - Prioridad: en línea > id > clase > etiqueta (a igual especificidad gana el último).
+    - Lo recomendable es usar CSS externo para reutilizar estilos.
+    -->
+</body>
+</html>

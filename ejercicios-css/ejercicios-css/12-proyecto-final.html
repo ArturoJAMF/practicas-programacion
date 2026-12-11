@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QroArte - Proyecto final CSS</title>
+    <link rel="stylesheet" href="css/12-proyecto-final.css">
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Diseña la página de inicio (landing page) de QroArte integrando:
+    variables, flexbox, grid, responsive, transiciones, pseudoclases y posicionamiento.
+    -->
+    <header class="encabezado">
+        <a class="marca" href="#">Qro<span>Arte</span></a>
+        <input type="checkbox" id="check-menu" class="check-menu">
+        <label for="check-menu" class="hamburguesa" aria-label="Abrir menú">☰</label>
+        <nav class="navegacion">
+            <a href="#nosotros">Nosotros</a>
+            <a href="#productos">Productos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-contenido">
+            <h1>Arte y tradición de Querétaro</h1>
+            <p>Productos con identidad local, hechos por una familia queretana.</p>
+            <a href="#productos" class="boton">Ver productos</a>
+        </div>
+    </section>
+
+    <section id="nosotros" class="seccion">
+        <h2>¿Por qué elegirnos?</h2>
+        <div class="grid-beneficios">
+            <div class="beneficio"><span>🎨</span><h3>Diseño local</h3><p>Inspirado en nuestra historia.</p></div>
+            <div class="beneficio"><span>🚚</span><h3>Envíos a todo México</h3><p>Rápidos y seguros.</p></div>
+            <div class="beneficio"><span>⭐</span><h3>Calidad</h3><p>Materiales duraderos.</p></div>
+        </div>
+    </section>
+
+    <section id="productos" class="seccion gris">
+        <h2>Nuestros productos</h2>
+        <div class="grid-productos">
+            <article class="producto"><div class="imagen"></div><h3>Playera</h3><p class="precio">$150</p><a href="#" class="boton chico">Comprar</a></article>
+            <article class="producto"><div class="imagen"></div><h3>Taza</h3><p class="precio">$80</p><a href="#" class="boton chico">Comprar</a></article>
+            <article class="producto"><div class="imagen"></div><h3>Gorra</h3><p class="precio">$120</p><a href="#" class="boton chico">Comprar</a></article>
+            <article class="producto"><div class="imagen"></div><h3>Sudadera</h3><p class="precio">$350</p><a href="#" class="boton chico">Comprar</a></article>
+        </div>
+    </section>
+
+    <section id="contacto" class="seccion">
+        <h2>Contáctanos</h2>
+        <form class="formulario">
+            <input type="text" placeholder="Nombre" required>
+            <input type="email" placeholder="Correo" required>
+            <textarea rows="4" placeholder="Mensaje"></textarea>
+            <button type="button" class="boton">Enviar</button>
+        </form>
+    </section>
+
+    <footer class="pie">&copy; 2026 QroArte · Santiago de Querétaro, México</footer>
+</body>
+</html>

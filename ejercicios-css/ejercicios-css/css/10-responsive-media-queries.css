@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; }
+
+/* ======= MOBILE FIRST: estilos base para pantallas pequeñas ======= */
+.cabecera { background: #8e3b2f; color: #fff; padding: 1rem; text-align: center; }
+.menu { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.menu a { color: #fff; text-decoration: none; background: rgba(255,255,255,.15); padding: 8px; border-radius: 4px; }
+
+.contenedor { padding: 1rem; }
+.productos { display: grid; grid-template-columns: 1fr; gap: 12px; }  /* 1 columna */
+.producto { background: #f5e6e0; padding: 40px 20px; text-align: center; border-radius: 8px; }
+.lateral { display: none; background: #ddd; padding: 20px; }
+
+.adaptable { max-width: 100%; height: auto; display: block; margin: 1rem auto; } /* imagen fluida */
+
+.indicador::after { content: "Móvil (< 600px)"; display: block; text-align: center; padding: 10px; background: #e74c3c; color: #fff; }
+
+/* ======= TABLET: desde 600px ======= */
+@media (min-width: 600px) {
+    .menu { flex-direction: row; justify-content: center; }
+    .productos { grid-template-columns: repeat(2, 1fr); }   /* 2 columnas */
+    .indicador::after { content: "Tablet (≥ 600px)"; background: #f39c12; }
+}
+
+/* ======= ESCRITORIO: desde 992px ======= */
+@media (min-width: 992px) {
+    .cabecera { display: flex; justify-content: space-between; align-items: center; padding: 1rem 3rem; }
+    .menu { margin-top: 0; }
+    .contenedor { display: grid; grid-template-columns: 3fr 1fr; gap: 20px; max-width: 1100px; margin: 0 auto; }
+    .productos { grid-template-columns: repeat(2, 1fr); }
+    .lateral { display: block; }                            /* aparece la barra lateral */
+    .indicador::after { content: "Escritorio (≥ 992px)"; background: #27ae60; }
+}
+
+/* ======= IMPRESIÓN ======= */
+@media print {
+    .menu, .lateral, .indicador { display: none; }
+}
+
+/*
+NOTA:
+- Mobile first: se escribe el diseño móvil y se agregan reglas con min-width.
+- Puntos de quiebre comunes: 600px, 768px, 992px y 1200px.
+*/

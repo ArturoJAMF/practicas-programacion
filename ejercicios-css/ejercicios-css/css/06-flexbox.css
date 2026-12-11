@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; padding: 0 1rem 2rem; }
+
+/* ---- Barra de navegación ---- */
+.menu {
+    display: flex;                    /* activa flexbox en el contenedor */
+    justify-content: space-between;   /* eje principal (horizontal) */
+    align-items: center;              /* eje cruzado (vertical) */
+    background: #8e3b2f; color: #fff; padding: 10px 20px;
+    margin: 0 -1rem 1rem;
+}
+.menu ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
+.menu a { color: #fff; text-decoration: none; }
+.logo { font-weight: bold; font-size: 1.3rem; }
+
+/* ---- Filas ---- */
+.fila { display: flex; background: #eee; padding: 10px; }
+.fila > div { background: #8e3b2f; color: #fff; padding: 14px 20px; }
+.between { justify-content: space-between; }
+.centro  { justify-content: center; gap: 15px; }
+.alinear { align-items: center; justify-content: space-around; height: 120px; }
+.alta { height: 100px; }
+.baja { height: 40px; }
+
+/* ---- Tarjetas que se ajustan ---- */
+.tarjetas { display: flex; flex-wrap: wrap; gap: 12px; }
+.tarjeta {
+    flex: 1 1 200px;     /* crece | se encoge | tamaño base */
+    background: #f5e6e0; border: 1px solid #8e3b2f; padding: 30px; text-align: center;
+}
+
+/* ---- Centrado perfecto ---- */
+.perfecto { display: flex; justify-content: center; align-items: center; height: 150px; background: #ddd; }
+.item { background: #27ae60; color: #fff; padding: 20px; }
+
+/* ---- Columna ---- */
+.columna { display: flex; flex-direction: column; gap: 8px; width: 150px; }
+.columna > div { background: #3498db; color: #fff; padding: 10px; }
+
+/*
+NOTA:
+- justify-content trabaja en el eje principal; align-items en el cruzado.
+- flex: 1 hace que los elementos repartan el espacio disponible en partes iguales.
+*/

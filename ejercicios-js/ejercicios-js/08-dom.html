@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 8 - Manipulación del DOM</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Selecciona elementos, cambia su texto, estilos y clases, crea y elimina
+    elementos dinámicamente y recorre el árbol del DOM.
+    -->
+    <h1 id="titulo">Manipulación del DOM</h1>
+    <p class="enunciado">Pulsa los botones para ver cómo JavaScript modifica la página en vivo.</p>
+
+    <div class="fila">
+        <button id="btnTexto">Cambiar título</button>
+        <button id="btnEstilo">Cambiar estilo</button>
+        <button id="btnClase">Alternar clase (toggle)</button>
+        <button id="btnAtributo">Cambiar imagen/enlace</button>
+    </div>
+
+    <p id="parrafo" class="tarjeta">Este es un párrafo que será modificado.</p>
+    <a id="enlace" href="https://www.wikipedia.org" target="_blank" rel="noopener">Enlace original</a>
+
+    <h2>Crear y eliminar elementos</h2>
+    <div class="fila">
+        <button id="btnAgregar">Agregar elemento</button>
+        <button id="btnEliminar">Eliminar último</button>
+        <button id="btnInsertar">Insertar con innerHTML</button>
+    </div>
+    <ul id="lista">
+        <li>Elemento inicial</li>
+    </ul>
+
+    <h2>Seleccionar varios elementos</h2>
+    <ul>
+        <li class="item">Uno</li>
+        <li class="item">Dos</li>
+        <li class="item">Tres</li>
+    </ul>
+    <button id="btnTodos">Resaltar todos los .item</button>
+
+    <h2>Recorrer el DOM</h2>
+    <div id="familia" class="tarjeta">
+        <span>Hijo 1</span><span id="medio">Hijo 2 (clic en el botón)</span><span>Hijo 3</span>
+    </div>
+    <button id="btnFamilia">Ver padre, hermanos e hijos</button>
+    <pre id="salida"></pre>
+
+    <script src="js/utils.js"></script>
+    <script src="js/08-dom.js"></script>
+</body>
+</html>

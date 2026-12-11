@@ -1,0 +1,38 @@
+/* 1) Selector universal: afecta a todo */
+* { box-sizing: border-box; }
+
+/* 2) Selector de etiqueta */
+body { font-family: Arial, sans-serif; margin: 2rem; line-height: 1.6; }
+p { color: #333; }
+
+/* 3) Selector de clase (.) */
+.aviso { background: #fff3cd; padding: .5rem; }
+
+/* 4) Selector de id (#): debe ser único */
+#titulo { color: #8e3b2f; border-bottom: 3px solid #8e3b2f; }
+
+/* 5) Dos clases juntas (sin espacio): el elemento debe tener ambas */
+.aviso.importante { background: #f8d7da; font-weight: bold; }
+
+/* 6) Selector de grupo (coma) */
+h1, h2 { font-family: Georgia, serif; }
+
+/* 7) Descendiente (espacio): cualquier p dentro de .caja */
+.caja p { color: darkgreen; }
+
+/* 8) Hijo directo (>): solo hijos inmediatos */
+.caja > ul { list-style: square; }
+
+/* 9) Hermano adyacente (+): el p que está justo después de h2 */
+h2 + p { font-style: italic; color: purple; }
+
+/* 10) Selector de atributo */
+a[href^="https"] { color: green; }   /* empieza con https */
+a[href$=".html"] { color: orange; }  /* termina en .html */
+input[type="email"] { border: 2px solid blue; }
+
+/*
+NOTA - Lo que aprendiste:
+- Especificidad: id (alta) > clase > etiqueta.
+- Con espacio = descendiente; con ">" = hijo directo; sin espacio = mismo elemento.
+*/

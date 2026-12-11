@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 8 - Formularios avanzados</title>
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Formulario con validaciones nativas, fieldset, datalist y tipos modernos.
+    Prueba enviarlo vacío o con datos incorrectos para ver los mensajes.
+    -->
+    <h1>Solicitud de servicio social</h1>
+
+    <form action="#" method="post">
+        <fieldset>
+            <legend>Datos personales</legend>
+
+            <p>
+                <label for="nom">Nombre (obligatorio):</label><br>
+                <input type="text" id="nom" name="nom" required minlength="3" maxlength="60">
+            </p>
+            <p>
+                <label for="mat">Matrícula (9 dígitos):</label><br>
+                <input type="text" id="mat" name="mat" pattern="[0-9]{9}" title="Escribe 9 dígitos" required>
+            </p>
+            <p>
+                <label for="tel">Teléfono (10 dígitos):</label><br>
+                <input type="tel" id="tel" name="tel" pattern="[0-9]{10}" placeholder="4421234567">
+            </p>
+            <p>
+                <label for="nac">Fecha de nacimiento:</label><br>
+                <input type="date" id="nac" name="nac" min="1980-01-01" max="2010-12-31">
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Preferencias</legend>
+
+            <p>
+                <label for="carrera">Carrera (con sugerencias):</label><br>
+                <input list="carreras" id="carrera" name="carrera">
+                <datalist id="carreras">
+                    <option value="Ingeniería en Sistemas Computacionales">
+                    <option value="Ingeniería Industrial">
+                    <option value="Ingeniería Mecatrónica">
+                </datalist>
+            </p>
+            <p>
+                <label for="color">Color favorito:</label>
+                <input type="color" id="color" name="color" value="#8e3b2f">
+            </p>
+            <p>
+                <label for="nivel">Nivel de inglés (1-10):</label>
+                <input type="range" id="nivel" name="nivel" min="1" max="10" value="5">
+            </p>
+            <p>
+                <label for="cv">Adjuntar CV (PDF):</label>
+                <input type="file" id="cv" name="cv" accept=".pdf">
+            </p>
+            <p>
+                <label for="web">Sitio web:</label>
+                <input type="url" id="web" name="web" placeholder="https://">
+            </p>
+            <p>
+                <input type="checkbox" id="acepto" name="acepto" required>
+                <label for="acepto">Acepto los términos</label>
+            </p>
+        </fieldset>
+
+        <p><button type="submit">Enviar solicitud</button></p>
+    </form>
+
+    <!--
+    NOTA:
+    - required, pattern, min, max y minlength validan sin JavaScript.
+    - fieldset + legend agrupan campos y mejoran la accesibilidad.
+    -->
+</body>
+</html>

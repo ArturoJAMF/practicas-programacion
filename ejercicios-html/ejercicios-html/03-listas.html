@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 - Listas</title>
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Crea una lista de compras (no ordenada), una receta (ordenada),
+    un temario anidado y un glosario (definición).
+    -->
+
+    <h2>Lista no ordenada: Material para un taller</h2>
+    <ul>
+        <li>Pintura acrílica</li>
+        <li>Pinceles</li>
+        <li>Lienzos</li>
+    </ul>
+
+    <h2>Lista ordenada: Pasos para publicar un producto</h2>
+    <ol>
+        <li>Tomar fotografías</li>
+        <li>Escribir la descripción</li>
+        <li>Fijar el precio</li>
+        <li>Publicar</li>
+    </ol>
+
+    <h2>Ordenada con atributos</h2>
+    <ol type="A" start="3" reversed>
+        <li>Opción con letras, empieza en 3 y va en reversa</li>
+        <li>Segundo elemento</li>
+        <li>Tercer elemento</li>
+    </ol>
+
+    <h2>Lista anidada: Temario</h2>
+    <ul>
+        <li>Frontend
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+        </li>
+        <li>Backend
+            <ul>
+                <li>Node.js</li>
+                <li>Bases de datos</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Lista de definición: Glosario</h2>
+    <dl>
+        <dt>HTML</dt>
+        <dd>Lenguaje de marcado para estructurar páginas web.</dd>
+        <dt>CSS</dt>
+        <dd>Lenguaje para dar estilo a las páginas.</dd>
+    </dl>
+
+    <!--
+    NOTA:
+    - <li> solo va dentro de <ul> u <ol>.
+    - Para anidar, la lista hija va DENTRO del <li> padre.
+    -->
+</body>
+</html>

@@ -1,0 +1,48 @@
+body {
+    /* Pila de fuentes: si falla la primera, usa la siguiente */
+    font-family: "Roboto", Arial, sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.7;          /* interlineado */
+    color: #2b2b2b;
+    background: #faf6f1;
+    margin: 0;
+}
+article { max-width: 650px; margin: 2rem auto; padding: 0 1rem; }
+
+h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.5rem;
+    color: #8e3b2f;
+    margin-bottom: 0;
+}
+.subtitulo { font-style: italic; color: #777; margin-top: 0; }
+
+.lead {
+    font-size: 1.3rem;
+    font-weight: 700;          /* negrita */
+    border-left: 4px solid #8e3b2f;
+    padding-left: 1rem;
+}
+
+p { text-align: justify; }     /* left | right | center | justify */
+
+.mayusculas {
+    text-transform: uppercase;
+    letter-spacing: 3px;       /* espacio entre letras */
+    word-spacing: 6px;         /* espacio entre palabras */
+    text-align: center;
+}
+
+.sombra { text-shadow: 2px 2px 4px rgba(0,0,0,.3); font-size: 1.5rem; text-align: center; }
+
+a { text-decoration: none; color: #8e3b2f; border-bottom: 1px dotted; }
+a:hover { color: #000; }
+
+/* Primera letra grande (pseudoelemento) */
+article > p.lead::first-letter { font-size: 2rem; }
+
+/*
+NOTA:
+- line-height entre 1.5 y 1.8 mejora la lectura.
+- Usa siempre una fuente genérica al final (serif, sans-serif, monospace).
+*/

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página de ejemplo de QroArte, artesanías y productos de Querétaro">
+    <title>QroArte - Proyecto final</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Integra todo lo aprendido en una página completa: estructura semántica,
+    navegación, imágenes, listas, tabla, formulario y CSS externo.
+    -->
+
+    <header>
+        <img src="img/logo.svg" alt="Logotipo de QroArte" width="60" height="60">
+        <h1>QroArte</h1>
+        <nav>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#productos">Productos</a>
+            <a href="#precios">Precios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="nosotros">
+            <h2>Sobre nosotros</h2>
+            <p>Somos un negocio <strong>familiar</strong> de Santiago de Querétaro. Ofrecemos productos
+               con identidad local y envíos a todo México.</p>
+            <figure>
+                <img src="img/paisaje.svg" alt="Paisaje decorativo" width="400">
+                <figcaption>Inspirados en la belleza de nuestra tierra.</figcaption>
+            </figure>
+        </section>
+
+        <section id="productos">
+            <h2>Nuestros productos</h2>
+            <article>
+                <h3>Playeras personalizadas</h3>
+                <p>Diseños exclusivos en distintas tallas.</p>
+                <ul>
+                    <li>Talla CH, M, G y XG</li>
+                    <li>Colores: negro, blanco y rojo</li>
+                    <li>Envío en 3 a 5 días</li>
+                </ul>
+            </article>
+            <article>
+                <h3>Tazas artesanales</h3>
+                <p>Ideales para regalo.</p>
+                <ol>
+                    <li>Elige el diseño</li>
+                    <li>Agrega tu mensaje</li>
+                    <li>Recibe en casa</li>
+                </ol>
+            </article>
+        </section>
+
+        <section id="precios">
+            <h2>Lista de precios</h2>
+            <table>
+                <caption>Precios vigentes</caption>
+                <thead>
+                    <tr><th>Producto</th><th>Precio</th><th>Disponible</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Playera</td><td>$150</td><td>Sí</td></tr>
+                    <tr><td>Taza</td><td>$80</td><td>Sí</td></tr>
+                    <tr><td>Gorra</td><td>$120</td><td>Agotado</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="contacto">
+            <h2>Contáctanos</h2>
+            <form action="#" method="post">
+                <p>
+                    <label for="n">Nombre:</label><br>
+                    <input type="text" id="n" name="nombre" required>
+                </p>
+                <p>
+                    <label for="c">Correo:</label><br>
+                    <input type="email" id="c" name="correo" required>
+                </p>
+                <p>
+                    <label for="p">Producto de interés:</label><br>
+                    <select id="p" name="producto">
+                        <option>Playeras</option>
+                        <option>Tazas</option>
+                        <option>Gorras</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="m">Mensaje:</label><br>
+                    <textarea id="m" name="mensaje" rows="4" cols="40"></textarea>
+                </p>
+                <button type="submit">Enviar mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 QroArte. Santiago de Querétaro, México.</p>
+    </footer>
+
+    <!--
+    NOTA:
+    Este proyecto combina semántica, listas, tabla, formulario, imágenes y CSS externo.
+    Reto extra: cambia los colores en :root dentro de estilos.css y mira el resultado.
+    -->
+</body>
+</html>

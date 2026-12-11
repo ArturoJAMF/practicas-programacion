@@ -1,0 +1,16 @@
+body { font-family: Arial, sans-serif; background: #faf6f1; color: #222; max-width: 850px; margin: 0 auto; padding: 1rem 1.2rem 3rem; line-height: 1.6; }
+h1 { color: #8e3b2f; }
+.enunciado { background: #fff3cd; border-left: 4px solid #f0ad4e; padding: .7rem 1rem; border-radius: 4px; }
+pre#salida { background: #1e1e1e; color: #d4f5d4; padding: 1rem; border-radius: 8px; white-space: pre-wrap; min-height: 80px; font-size: .95rem; }
+pre#salida .tit { color: #ffd54f; font-weight: bold; display: block; margin-top: .6rem; }
+.nota { color: #666; font-size: .9rem; }
+button { background: #8e3b2f; color: #fff; border: 0; padding: .55rem 1.1rem; border-radius: 6px; cursor: pointer; font-size: 1rem; margin: 2px; }
+button:hover { filter: brightness(1.15); }
+input, select, textarea { padding: .55rem; border: 2px solid #ccc; border-radius: 6px; font-size: 1rem; }
+input:focus { outline: none; border-color: #8e3b2f; }
+.error { color: #c0392b; font-size: .9rem; }
+.ok { color: #27ae60; }
+.tarjeta { background: #fff; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 5px rgba(0,0,0,.15); margin: .5rem 0; }
+.oculto { display: none; }
+.resaltado { background: #ffd54f; }
+.fila { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }

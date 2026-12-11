@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <h1>Usuarios (API externa)</h1>
+  {% if usuarios is none %}
+    <div class="flash error">No se pudo conectar con la API. Revisa tu internet.</div>
+  {% else %}
+    <table>
+      <tr><th>Nombre</th><th>Correo</th><th>Ciudad</th></tr>
+      {% for u in usuarios %}
+        <tr>
+          <td><a href="{{ url_for('usuario', id=u.id) }}">{{ u.name }}</a></td>
+          <td>{{ u.email }}</td><td>{{ u.address.city }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+{% endblock %}

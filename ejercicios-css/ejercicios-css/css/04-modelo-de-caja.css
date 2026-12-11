@@ -1,0 +1,49 @@
+body { font-family: Arial, sans-serif; margin: 1rem; }
+
+.caja {
+    width: 200px;
+    padding: 20px;              /* espacio interno */
+    border: 5px solid #8e3b2f;  /* borde */
+    margin: 10px;               /* espacio externo */
+    background: #f5e6e0;
+}
+.content-box { box-sizing: content-box; }  /* ancho total = 200 + 40 + 10 = 250px */
+.border-box  { box-sizing: border-box; }   /* ancho total = 200px */
+
+/* Atajos de margin / padding:
+   margin: 10px;                 -> los 4 lados
+   margin: 10px 20px;            -> vertical | horizontal
+   margin: 10px 20px 30px 40px;  -> arriba, derecha, abajo, izquierda (sentido del reloj) */
+
+.bloque { background: #cde; padding: 10px; margin: 30px 0; }
+
+.centrado {
+    width: 300px;
+    margin: 20px auto;          /* auto a los lados centra el bloque */
+    background: #d4edda;
+    padding: 10px;
+    text-align: center;
+}
+
+.redondeado { border-radius: 20px; background: #ffd9a0; padding: 20px; margin: 10px 0; }
+.circulo {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: #8e3b2f; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+}
+.sombra {
+    box-shadow: 4px 4px 12px rgba(0,0,0,.3);  /* x, y, difuminado, color */
+    padding: 20px; margin: 20px 0; background: #fff;
+}
+.scroll {
+    width: 250px; height: 80px;
+    overflow: auto;              /* visible | hidden | scroll | auto */
+    border: 1px solid #999;
+}
+
+/*
+NOTA:
+- Con "* { box-sizing: border-box; }" los cálculos de ancho son más sencillos.
+- Los márgenes verticales adyacentes se colapsan: gana el mayor, no se suman.
+*/

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block nav %}
+<nav>
+  <a href="{{ url_for('inicio') }}">Inicio</a>
+  {% if session.usuario %}
+    <a href="{{ url_for('perfil') }}">Perfil</a><a href="{{ url_for('logout') }}">Salir</a>
+  {% else %}
+    <a href="{{ url_for('login') }}">Iniciar sesión</a>
+  {% endif %}
+</nav>
+{% endblock %}
+{% block contenido %}
+  <h1>Inicio</h1>
+  <p>{% if session.usuario %}Hola, {{ session.usuario }}.{% else %}No has iniciado sesión.{% endif %}</p>
+{% endblock %}

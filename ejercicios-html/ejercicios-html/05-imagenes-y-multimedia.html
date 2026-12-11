@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5 - Imágenes y multimedia</title>
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Inserta imágenes con descripción, una imagen que funcione como enlace,
+    audio, video y un mapa incrustado.
+    (Audio, video y mapa requieren conexión a internet.)
+    -->
+
+    <h2>Imagen simple</h2>
+    <img src="img/logo.svg" alt="Logotipo de QroArte" width="150" height="150">
+
+    <h2>Figure con pie de foto</h2>
+    <figure>
+        <img src="img/paisaje.svg" alt="Paisaje con montañas y sol" width="400">
+        <figcaption>Figura 1. Paisaje de ejemplo.</figcaption>
+    </figure>
+
+    <h2>Imagen como enlace</h2>
+    <a href="01-estructura-basica.html">
+        <img src="img/logo.svg" alt="Ir al ejercicio 1" width="80">
+    </a>
+
+    <h2>Imagen adaptable con picture</h2>
+    <picture>
+        <source media="(max-width: 600px)" srcset="img/logo.svg">
+        <img src="img/paisaje.svg" alt="Paisaje adaptable" width="300">
+    </picture>
+
+    <h2>Audio</h2>
+    <audio controls>
+        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <h2>Video</h2>
+    <video controls width="400" poster="img/paisaje.svg">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Tu navegador no soporta video.
+    </video>
+
+    <h2>Mapa con iframe</h2>
+    <iframe title="Mapa del centro de Querétaro"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-100.4000%2C20.5800%2C-100.3700%2C20.6050&layer=mapnik"
+            width="500" height="300" loading="lazy"></iframe>
+
+    <!--
+    NOTA:
+    - El atributo alt es obligatorio para accesibilidad.
+    - Define width y height para evitar saltos de diseño al cargar.
+    -->
+</body>
+</html>

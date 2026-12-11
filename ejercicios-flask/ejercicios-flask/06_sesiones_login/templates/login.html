@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <h1>Iniciar sesión</h1>
+  <form method="post">
+    <input name="usuario" placeholder="Usuario" required><br>
+    <input type="password" name="clave" placeholder="Contraseña" required><br>
+    <button>Entrar</button>
+  </form>
+  <p><small>Prueba con: arturo / flask1234</small></p>
+{% endblock %}

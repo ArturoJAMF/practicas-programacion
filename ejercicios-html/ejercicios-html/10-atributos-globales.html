@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 10 - Atributos globales</title>
+    <style>
+        .resaltado { background: yellow; padding: 4px; }
+        .tarjeta { border: 1px solid #999; padding: 8px; margin: 8px 0; border-radius: 6px; }
+        #titulo-principal { color: #8e3b2f; }
+    </style>
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Practica los atributos que se pueden usar en cualquier etiqueta.
+    -->
+
+    <h1 id="titulo-principal" title="Este es el título principal">Atributos globales</h1>
+
+    <p class="resaltado">Párrafo con la clase "resaltado".</p>
+    <p class="resaltado tarjeta">Un elemento puede tener varias clases.</p>
+
+    <p lang="en">This paragraph is written in English.</p>
+
+    <p hidden>Este párrafo está oculto.</p>
+
+    <p contenteditable="true" class="tarjeta">Haz clic aquí y edita este texto directamente.</p>
+
+    <p spellcheck="true" contenteditable="true" class="tarjeta">Este texto tiene corrector ortográfico, prueba escribir mal.</p>
+
+    <!-- data-* guarda información personalizada que JavaScript puede leer -->
+    <button id="btn" data-producto="Playera" data-precio="150">Ver datos del producto</button>
+    <p id="salida"></p>
+
+    <p tabindex="0" class="tarjeta">Puedo recibir foco con la tecla Tab.</p>
+
+    <p style="color: green;" class="tarjeta">Estilo en línea con el atributo style.</p>
+
+    <script>
+        const btn = document.getElementById("btn");
+        btn.addEventListener("click", () => {
+            document.getElementById("salida").textContent =
+                `Producto: ${btn.dataset.producto} - Precio: $${btn.dataset.precio}`;
+        });
+    </script>
+
+    <!--
+    NOTA:
+    - id debe ser único; class se puede repetir.
+    - dataset convierte data-precio en btn.dataset.precio.
+    -->
+</body>
+</html>

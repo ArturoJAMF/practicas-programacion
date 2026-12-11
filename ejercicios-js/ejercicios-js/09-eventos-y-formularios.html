@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 9 - Eventos y validación de formularios</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Maneja eventos (click, input, keydown, mouseover), delegación de eventos,
+    y valida un formulario de registro con mensajes de error en tiempo real.
+    -->
+    <h1>Eventos y formularios</h1>
+
+    <h2>1. Eventos básicos</h2>
+    <div class="fila">
+        <button id="btnContar">Clics: <span id="cuenta">0</span></button>
+        <div id="zona" class="tarjeta" style="width:220px;text-align:center">Pasa el mouse por aquí</div>
+    </div>
+
+    <h2>2. Evento input (contador de caracteres)</h2>
+    <textarea id="mensaje" rows="3" cols="40" maxlength="100" placeholder="Escribe un mensaje (máx. 100)"></textarea>
+    <p>Caracteres: <span id="contador">0</span>/100</p>
+
+    <h2>3. Teclado</h2>
+    <input type="text" id="teclado" placeholder="Escribe y mira la tecla">
+    <p>Última tecla: <strong id="tecla">-</strong></p>
+
+    <h2>4. Delegación de eventos (lista dinámica)</h2>
+    <div class="fila">
+        <input type="text" id="nuevaTarea" placeholder="Nueva tarea">
+        <button id="btnAgregarTarea">Agregar</button>
+    </div>
+    <ul id="tareas"></ul>
+
+    <h2>5. Formulario con validación</h2>
+    <form id="registro" novalidate class="tarjeta">
+        <p>
+            <label for="nombre">Nombre</label><br>
+            <input type="text" id="nombre" name="nombre">
+            <span class="error" id="error-nombre"></span>
+        </p>
+        <p>
+            <label for="correo">Correo</label><br>
+            <input type="email" id="correo" name="correo">
+            <span class="error" id="error-correo"></span>
+        </p>
+        <p>
+            <label for="clave">Contraseña (mín. 8, con número)</label><br>
+            <input type="password" id="clave" name="clave">
+            <span class="error" id="error-clave"></span>
+        </p>
+        <p>
+            <label for="clave2">Confirmar contraseña</label><br>
+            <input type="password" id="clave2" name="clave2">
+            <span class="error" id="error-clave2"></span>
+        </p>
+        <button type="submit">Registrarme</button>
+        <p id="resultado"></p>
+    </form>
+
+    <script src="js/utils.js"></script>
+    <script src="js/09-eventos-y-formularios.js"></script>
+</body>
+</html>

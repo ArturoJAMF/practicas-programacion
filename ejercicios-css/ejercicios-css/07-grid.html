@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 7 - CSS Grid</title>
+    <link rel="stylesheet" href="css/07-grid.css">
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Crea una cuadrícula simple, una galería adaptable
+    y un layout de página completo con grid-template-areas.
+    -->
+    <h2>Cuadrícula de 3 columnas</h2>
+    <div class="grid3">
+        <div>1</div><div>2</div><div>3</div>
+        <div>4</div><div>5</div><div>6</div>
+    </div>
+
+    <h2>Galería adaptable (auto-fit + minmax)</h2>
+    <div class="galeria">
+        <div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div>
+    </div>
+
+    <h2>Celdas que ocupan varias columnas</h2>
+    <div class="grid3">
+        <div class="ancho">Ocupa 2 columnas</div>
+        <div>3</div>
+        <div>4</div>
+        <div class="alto">Ocupa 2 filas</div>
+        <div>6</div>
+        <div>7</div>
+    </div>
+
+    <h2>Layout de página con áreas</h2>
+    <div class="pagina">
+        <header>Header</header>
+        <nav>Menú</nav>
+        <main>Contenido principal</main>
+        <aside>Aside</aside>
+        <footer>Footer</footer>
+    </div>
+</body>
+</html>

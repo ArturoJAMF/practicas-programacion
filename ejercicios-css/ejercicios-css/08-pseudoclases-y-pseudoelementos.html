@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 8 - Pseudoclases y pseudoelementos</title>
+    <link rel="stylesheet" href="css/08-pseudoclases-y-pseudoelementos.css">
+</head>
+<body>
+    <!--
+    ENUNCIADO:
+    Aplica estilos según el estado (hover, focus, checked...), la posición
+    (nth-child, first-child...) y crea contenido con ::before y ::after.
+    -->
+    <h2>Estados de enlaces y botones</h2>
+    <a href="#" class="enlace">Pasa el mouse / haz clic</a>
+    <button class="btn">Botón</button>
+
+    <h2>Focus en formulario</h2>
+    <input type="text" placeholder="Haz clic aquí (focus)">
+    <input type="text" placeholder="Campo deshabilitado" disabled>
+    <input type="email" placeholder="Correo requerido" required>
+
+    <h2>Checkbox con :checked</h2>
+    <input type="checkbox" id="acepto"> <label for="acepto">Acepto los términos</label>
+
+    <h2>Posición: nth-child</h2>
+    <ul class="lista">
+        <li>Uno</li><li>Dos</li><li>Tres</li><li>Cuatro</li><li>Cinco</li>
+    </ul>
+
+    <h2>::before y ::after</h2>
+    <p class="cita">Querétaro es una ciudad de tradición</p>
+    <p class="requerido">Campo obligatorio</p>
+
+    <h2>::first-line y ::selection</h2>
+    <p class="primera">Este párrafo tiene su primera línea en negritas y su primera letra destacada. Sigue escribiendo para que haya varias líneas de texto y puedas apreciar el efecto del pseudoelemento correctamente. Selecciona este texto con el mouse.</p>
+</body>
+</html>

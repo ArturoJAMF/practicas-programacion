@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <h1>Formularios</h1>
+  <p><a href="{{ url_for('buscar') }}">Buscador (GET)</a> ·
+     <a href="{{ url_for('imc') }}">Calculadora de IMC (POST)</a></p>
+{% endblock %}

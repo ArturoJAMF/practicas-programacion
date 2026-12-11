@@ -1,0 +1,26 @@
+### Requiere la extensión "REST Client" de VS Code (humao.rest-client).
+### Da clic en "Send Request" sobre cada bloque.
+
+### Listar
+GET http://127.0.0.1:5000/api/libros
+
+### Filtrar por autor
+GET http://127.0.0.1:5000/api/libros?autor=rulfo
+
+### Obtener uno
+GET http://127.0.0.1:5000/api/libros/1
+
+### Crear
+POST http://127.0.0.1:5000/api/libros
+Content-Type: application/json
+
+{"titulo": "La región más transparente", "autor": "Carlos Fuentes"}
+
+### Actualizar
+PUT http://127.0.0.1:5000/api/libros/1
+Content-Type: application/json
+
+{"titulo": "Cien años de soledad (ed. especial)", "autor": "Gabriel García Márquez"}
+
+### Eliminar
+DELETE http://127.0.0.1:5000/api/libros/2

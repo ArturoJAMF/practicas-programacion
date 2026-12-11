@@ -1,0 +1,100 @@
+/* ===== VARIABLES ===== */
+:root {
+    --primario: #8e3b2f;
+    --primario-osc: #6b2b22;
+    --acento: #f0ad4e;
+    --claro: #faf6f1;
+    --gris: #efe7de;
+    --texto: #2b2b2b;
+    --radio: 10px;
+}
+
+/* ===== BASE ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }                   /* scroll suave al usar anclas */
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--texto); background: var(--claro); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; }
+
+/* ===== ENCABEZADO (sticky + flex) ===== */
+.encabezado {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .8rem 1.2rem; background: var(--primario); color: #fff;
+}
+.marca { color: #fff; font-size: 1.6rem; font-weight: bold; text-decoration: none; }
+.marca span { color: var(--acento); }
+
+/* Menú móvil sin JavaScript: checkbox + :checked */
+.check-menu { display: none; }
+.hamburguesa { font-size: 1.8rem; cursor: pointer; }
+.navegacion {
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--primario-osc);
+    display: none; flex-direction: column;
+}
+.navegacion a { color: #fff; text-decoration: none; padding: 1rem 1.2rem; border-top: 1px solid rgba(255,255,255,.15); }
+.navegacion a:hover { background: rgba(255,255,255,.1); }
+.check-menu:checked ~ .navegacion { display: flex; }
+
+/* ===== HERO ===== */
+.hero {
+    min-height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 2rem 1rem; color: #fff;
+    background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url("../img/paisaje.svg") center / cover no-repeat;
+}
+.hero-contenido { max-width: 650px; animation: entrar 1s ease both; }
+.hero h1 { font-size: 2.2rem; margin: 0 0 1rem; }
+@keyframes entrar { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
+
+/* ===== BOTONES ===== */
+.boton {
+    display: inline-block; background: var(--acento); color: #222; font-weight: bold;
+    padding: .8rem 1.6rem; border-radius: var(--radio); text-decoration: none; border: 0; cursor: pointer; font-size: 1rem;
+    transition: transform .2s, box-shadow .2s;
+}
+.boton:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.boton.chico { padding: .5rem 1rem; background: var(--primario); color: #fff; }
+
+/* ===== SECCIONES ===== */
+.seccion { padding: 3rem 1.2rem; max-width: 1100px; margin: 0 auto; }
+.seccion.gris { max-width: none; background: var(--gris); }
+.seccion.gris > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.seccion h2 { text-align: center; color: var(--primario); font-size: 1.8rem; margin-bottom: 2rem; position: relative; }
+.seccion h2::after { content: ""; display: block; width: 60px; height: 4px; background: var(--acento); margin: .5rem auto 0; border-radius: 2px; }
+
+/* ===== BENEFICIOS (grid) ===== */
+.grid-beneficios { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+.beneficio { background: #fff; padding: 1.5rem; border-radius: var(--radio); text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.1); transition: transform .3s; }
+.beneficio:hover { transform: translateY(-6px); }
+.beneficio span { font-size: 2.5rem; }
+
+/* ===== PRODUCTOS (grid auto-fit) ===== */
+.grid-productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; }
+.producto { background: #fff; border-radius: var(--radio); padding: 1rem; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+.producto .imagen { height: 150px; border-radius: 8px; margin-bottom: .8rem; background: linear-gradient(135deg, var(--primario), var(--acento)); transition: transform .4s; }
+.producto:hover .imagen { transform: scale(1.05) rotate(-1deg); }
+.precio { font-size: 1.4rem; font-weight: bold; color: var(--primario); margin: .3rem 0 .8rem; }
+
+/* ===== FORMULARIO ===== */
+.formulario { display: flex; flex-direction: column; gap: 1rem; max-width: 500px; margin: 0 auto; }
+.formulario input, .formulario textarea { padding: .8rem; border: 2px solid #ccc; border-radius: var(--radio); font-size: 1rem; font-family: inherit; }
+.formulario input:focus, .formulario textarea:focus { outline: none; border-color: var(--primario); box-shadow: 0 0 6px rgba(142,59,47,.4); }
+
+/* ===== PIE ===== */
+.pie { background: var(--primario-osc); color: #fff; text-align: center; padding: 1.5rem 1rem; }
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 768px) {
+    .hamburguesa { display: none; }
+    .navegacion { position: static; display: flex; flex-direction: row; background: none; }
+    .navegacion a { border: 0; border-radius: 6px; padding: .5rem 1rem; }
+    .hero h1 { font-size: 3rem; }
+    .grid-beneficios { grid-template-columns: repeat(3, 1fr); }
+}
+
+/*
+NOTA:
+Este proyecto reúne: variables, sticky, flexbox, grid, pseudoelementos,
+transiciones, animaciones y media queries (mobile first).
+RETO: cambia --primario y --acento en :root y observa cómo cambia todo el sitio.
+*/

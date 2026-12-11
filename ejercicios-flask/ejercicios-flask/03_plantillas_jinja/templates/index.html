@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block contenido %}
+  <h1>{{ titulo|upper }}</h1>
+  <p>Hay {{ productos|length }} productos.</p>
+
+  {% for p in productos %}
+    <div class="tarjeta">
+      <strong>{{ loop.index }}. {{ p.nombre }}</strong><br>
+      Precio: {{ p.precio|moneda }}<br>
+      {% if p.stock == 0 %}
+        <span style="color:#d9534f">Agotado</span>
+      {% elif p.stock < 5 %}
+        <span style="color:#e08e00">¡Quedan solo {{ p.stock }}!</span>
+      {% else %}
+        <span style="color:#2e7d32">Disponible ({{ p.stock }})</span>
+      {% endif %}
+    </div>
+  {% else %}
+    <p>No hay productos.</p>
+  {% endfor %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <h1>Mis tareas</h1>
+  <form method="post" action="{{ url_for('agregar') }}">
+    <input name="titulo" placeholder="Nueva tarea..." required>
+    <button>Agregar</button>
+  </form>
+
+  {% for t in tareas %}
+    <div class="tarjeta">
+      <span class="{{ 'hecha' if t.hecha }}">{{ t.titulo }}</span><br><br>
+      <form class="en-linea" method="post" action="{{ url_for('alternar', id=t.id) }}">
+        <button>{{ 'Reabrir' if t.hecha else 'Completar' }}</button>
+      </form>
+      <a class="boton" href="{{ url_for('editar', id=t.id) }}">Editar</a>
+      <form class="en-linea" method="post" action="{{ url_for('eliminar', id=t.id) }}">
+        <button class="rojo">Eliminar</button>
+      </form>
+    </div>
+  {% else %}
+    <p>No hay tareas todavía.</p>
+  {% endfor %}
+{% endblock %}
